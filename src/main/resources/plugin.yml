@@ -1,17 +1,14 @@
-name: NukeHorn
+name: SmpArsenal
 version: '${project.version}'
-main: dev.nukehorn.NukeHornPlugin
+main: dev.smparsenal.SmpArsenal
 api-version: '1.21.11'
-description: Tagged goat horn spawns a layered TNT ring formation (port of the Nuke Horn datapack).
+description: Four unique goat horns plus SMP balance rules (Paper port of the SMP Arsenal Fabric mod).
 commands:
-  nukehorn:
-    description: Give the Nuke Horn or reload the config.
-    usage: /<command> <give [player]|reload>
-    permission: nukehorn.admin
+  arsenal:
+    description: SMP Arsenal admin commands
+    usage: /<command> <give|cooldown|crafting|config|reload>
+    permission: smparsenal.admin
 permissions:
-  nukehorn.admin:
-    description: Use /nukehorn
-    default: op
-  nukehorn.use:
-    description: Blow the Nuke Horn
+  smparsenal.admin:
+    description: Use /arsenal
     default: op

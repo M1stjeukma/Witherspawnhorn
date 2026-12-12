@@ -7,6 +7,7 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.MusicInstrument;
 import org.bukkit.NamespacedKey;
+import org.bukkit.Registry;
 import org.bukkit.World;
 import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Entity;
@@ -45,7 +46,10 @@ public final class NukeService {
                 .decoration(TextDecoration.ITALIC, false));
         meta.addEnchant(Enchantment.MENDING, 1, true);
         if (meta instanceof MusicInstrumentMeta mim) {
-            mim.setInstrument(MusicInstrument.PONDER);
+            MusicInstrument ponder = Registry.INSTRUMENT.get(NamespacedKey.minecraft("ponder_goat_horn"));
+            if (ponder != null) {
+                mim.setInstrument(ponder);
+            }
         }
         meta.getPersistentDataContainer().set(hornKey, PersistentDataType.BYTE, (byte) 1);
         item.setItemMeta(meta);

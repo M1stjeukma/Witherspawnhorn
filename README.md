@@ -19,3 +19,7 @@ All numbers from the datapack's generator CONFIG are in `config.yml`.
 Unlike the datapack, TNT is spawned `layers-per-tick` layers per tick (default 1, ~1000 TNT/tick)
 so the server doesn't freeze; no `max_command_sequence_length` gamerule is needed.
 Back up your world first.
+
+## Build on GitHub
+Push the project to a GitHub repo. The workflow in `.github/workflows/build.yml` runs on every push,
+and the jar appears under the run's **Artifacts**. Pushing a tag like `v1.0.0` also attaches the jar to a Release.

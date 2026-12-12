@@ -5,7 +5,7 @@ Three goat horns. No cooldowns, no crafting limits, no other rules. Server-side 
 | Horn | Ability |
 |---|---|
 | Nuke Horn | Layered TNT formation. Stops `nuke.maxDepthBelowPlayer` (default 60) blocks below you |
-| Seek | 5 Withers: 2 on each side of you and 1 above, each in its full spawn phase (animation, explosion, sound) |
+| Seek | 3 Withers: 1 on each side of you and 1 above, each in its full spawn phase (animation, explosion, sound) |
 | Call | 25 orbital TNT columns |
 
 Recipes: Nuke `NHN/TPT/NHN`, Seek `WNW/NGN/WNW`, Call `THT/AGA/THT`

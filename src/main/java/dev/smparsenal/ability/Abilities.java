@@ -3,8 +3,6 @@ package dev.smparsenal.ability;
 import dev.smparsenal.SmpArsenal;
 import dev.smparsenal.core.HornType;
 import dev.smparsenal.core.NukeGeometry;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
@@ -41,17 +39,12 @@ public final class Abilities {
         // NERF: the formation stops maxDepthBelowPlayer blocks under the player (and never goes below the world floor).
         int minY = Math.max(world.getMinHeight(), (int) Math.floor(loc.getY()) - c.nukeMaxDepthBelow);
         int layers = NukeGeometry.layerCount(startY, minY, c.nukeVerticalSpacing);
-        if (layers <= 0) {
-            fail(p, "Nothing to bombard: you are below the world.");
-            return false;
-        }
+        if (layers <= 0) return false;
         var seq = new NukeGeometry.Sequence(rings, layers, startY, c.nukeVerticalSpacing,
                 loc.getX(), loc.getZ(), loc.getYaw());
         plugin.scheduler().add(new NukeTask(world, p.getUniqueId(), seq));
         long total = layers * NukeGeometry.tntPerLayer(rings);
-        feedback(p, Sound.BLOCK_BEACON_ACTIVATE,
-                "Nuke Horn: " + rings.size() + " rings x " + layers + " layers, " + total + " TNT incoming",
-                NamedTextColor.RED);
+        playSound(p, Sound.BLOCK_BEACON_ACTIVATE);
         return true;
     }
 
@@ -76,12 +69,8 @@ public final class Abilities {
             spawnWither(world, loc.getX(), loc.getY() + c.seekAboveHeight, loc.getZ(), c.seekSpawnTicks);
             count++;
         }
-        if (count == 0) {
-            fail(p, "Seek is configured to spawn no Withers.");
-            return false;
-        }
+        if (count == 0) return false;
         // No sound here on purpose: the vanilla spawn sound plays by itself when each Wither finishes its spawn phase.
-        p.sendActionBar(Component.text("Seek: " + count + " Withers are awakening", NamedTextColor.DARK_GRAY));
         return true;
     }
 
@@ -96,18 +85,12 @@ public final class Abilities {
         World world = p.getWorld();
         Location loc = p.getLocation();
         plugin.scheduler().add(new OrbitalTask(plugin, world, p.getUniqueId(), loc.getX(), loc.getZ(), world.getGameTime()));
-        feedback(p, Sound.BLOCK_BEACON_ACTIVATE, "Call: " + plugin.cfg().orbitalColumns + " orbital columns inbound",
-                NamedTextColor.GOLD);
+        playSound(p, Sound.BLOCK_BEACON_ACTIVATE);
         return true;
     }
 
     // ------------------------------------------------------------------ helpers
-    private void feedback(Player p, Sound sound, String msg, NamedTextColor colour) {
+    private void playSound(Player p, Sound sound) {
         p.getWorld().playSound(p.getLocation(), sound, SoundCategory.PLAYERS, 1.0f, 1.0f);
-        p.sendActionBar(Component.text(msg, colour));
-    }
-
-    private void fail(Player p, String msg) {
-        p.sendActionBar(Component.text(msg, NamedTextColor.RED));
     }
 }

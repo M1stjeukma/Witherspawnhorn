@@ -23,7 +23,7 @@ orbital:
   verticalSpacing: 7
 
 seek:
-  withersPerSide: 2         # Withers on EACH side of you (left and right), in a row
+  withersPerSide: 1         # Withers on EACH side of you (left and right), in a row
   sideSpacing: 4.0          # blocks between neighbouring Withers (and from you to the first one)
   witherAbove: true         # one more Wither above you
   aboveHeight: 6.0          # how many blocks above you

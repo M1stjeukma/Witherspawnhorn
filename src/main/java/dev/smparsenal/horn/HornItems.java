@@ -10,6 +10,7 @@ import org.bukkit.MusicInstrument;
 import org.bukkit.NamespacedKey;
 import org.bukkit.Registry;
 import org.bukkit.enchantments.Enchantment;
+import org.bukkit.inventory.ItemFlag;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.inventory.meta.MusicInstrumentMeta;
@@ -29,11 +30,9 @@ public final class HornItems {
     public ItemStack create(HornType type) {
         ItemStack item = new ItemStack(Material.GOAT_HORN);
         ItemMeta meta = item.getItemMeta();
-        NamedTextColor color = NamedTextColor.NAMES.value(type.color);
-        if (color == null) color = NamedTextColor.WHITE;
-        meta.displayName(Component.text(type.displayName, color).decoration(TextDecoration.ITALIC, false));
-        meta.lore(List.of(Component.text(type.subtitle, NamedTextColor.GRAY).decoration(TextDecoration.ITALIC, false)));
+        // Looks like a plain "Goat Horn": no custom name, no lore, no extra tooltip lines. Only the Mending glint stays.
         meta.addEnchant(Enchantment.MENDING, 1, true);
+        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
         if (meta instanceof MusicInstrumentMeta mim) {
             MusicInstrument inst = Registry.INSTRUMENT.get(NamespacedKey.minecraft(type.instrument));
             if (inst != null) mim.setInstrument(inst);

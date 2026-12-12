@@ -36,7 +36,7 @@ public final class ArsenalConfig {
         a.orbitalRadius = Math.max(a.orbitalSafetyRadius + 3, clamp(c.getDouble("orbital.radius", 40.0), 4, 128));
         a.orbitalVerticalSpacing = (int) clamp(c.getInt("orbital.verticalSpacing", 7), 1, 64);
 
-        a.seekPerSide = (int) clamp(c.getInt("seek.withersPerSide", 2), 0, 10);
+        a.seekPerSide = (int) clamp(c.getInt("seek.withersPerSide", 1), 0, 10);
         a.seekSideSpacing = clamp(c.getDouble("seek.sideSpacing", 4.0), 2, 20);
         a.seekAbove = c.getBoolean("seek.witherAbove", true);
         a.seekAboveHeight = clamp(c.getDouble("seek.aboveHeight", 6.0), 2, 30);

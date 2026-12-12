@@ -1,0 +1,17 @@
+name: NukeHorn
+version: '${project.version}'
+main: dev.nukehorn.NukeHornPlugin
+api-version: '1.21.11'
+description: Tagged goat horn spawns a layered TNT ring formation (port of the Nuke Horn datapack).
+commands:
+  nukehorn:
+    description: Give the Nuke Horn or reload the config.
+    usage: /<command> <give [player]|reload>
+    permission: nukehorn.admin
+permissions:
+  nukehorn.admin:
+    description: Use /nukehorn
+    default: op
+  nukehorn.use:
+    description: Blow the Nuke Horn
+    default: op

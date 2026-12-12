@@ -1,0 +1,33 @@
+# Nuke Horn config. Defaults match the original datapack.
+
+# Rings (horizontal distance from the player). Nothing spawns closer than safe-radius.
+safe-radius: 10.0
+outer-radius: 20.0
+ring-count: 18
+tnt-per-block-of-radius: 4.0   # TNT per ring = round(this * ring radius)
+
+# Layers
+layer-spacing: 7        # blocks between layers (going down)
+start-height: 20        # first layer is this many blocks above the player
+min-y: -64              # layers go down to about this Y (also never below the world's min height)
+
+# Formation rotation follows player yaw, snapped to this many degrees. 0 = exact yaw.
+yaw-step: 5
+gravity-compensation: 0.04   # cancels TNT vertical drift
+fuse-ticks: 0
+
+# Performance: how many layers are spawned per server tick. 1 layer is ~1000 TNT.
+# Higher = closer to the datapack's "all at once", but much laggier.
+layers-per-tick: 1
+
+# Anti double-fire lock in ticks (vanilla horn cooldown is 140).
+lock-ticks: 40
+
+# If true, players need the nukehorn.use permission to trigger it.
+require-permission: true
+
+# Empty = all worlds. Otherwise only these world names.
+allowed-worlds: []
+
+# Credit kills/damage to the player who blew the horn.
+credit-player: true

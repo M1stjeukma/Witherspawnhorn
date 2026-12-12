@@ -1,25 +1,19 @@
 # SMP Arsenal (Paper). Edit, then /arsenal reload.
-
-cooldownSeconds:
-  nuke: 180
-  seek: 180
-  yearn: 300
-  call: 300
-  mace: 30
+# No cooldowns, no crafting limits, no other rules: only the three horns.
 
 nuke:
-  innerSafetyRadius: 10.0      # nothing spawns closer (horizontal)
-  baseOuterRadius: 20.0        # outer radius of the ORIGINAL 18-ring design (defines ring spacing)
+  innerSafetyRadius: 10.0
+  baseOuterRadius: 20.0
   baseRings: 18
-  extraRings: 10               # rings appended outside the original band (28 total)
+  extraRings: 10
   tntPerBlockOfRadius: 4.0
   startHeightAboveActivation: 20
   verticalSpacing: 7
-  # NERF: layers stop this many blocks below the player (the old version went all the way
-  # down to the world floor). 60 = about 12 layers instead of ~22 from Y=64.
-  # Set to 400 to get the old "all the way down" behaviour back.
+  # Layers stop this many blocks below the player (old version went to the world floor).
+  # 400 = old behaviour.
   maxDepthBelowPlayer: 60
-  maxTntPerTick: 600           # spawn budget per tick (main lag control)
+  # TNT spawned per server tick (spreads the load; extra TNT waits in a queue, nothing is dropped).
+  maxTntPerTick: 600
 
 orbital:
   columns: 25
@@ -28,29 +22,11 @@ orbital:
   safetyRadius: 5.0
   verticalSpacing: 7
 
-bosses:
-  witherEnabled: true
-  dragonEnabled: true
-  maxActiveDragons: 2
-  dragonAiEnabled: true
-  dragonStuckSeconds: 30
-  dragonIdleDespawnSeconds: 600
-  yearnMaxTargetDistance: 100.0
-
-limits:
-  tntMinecartMaxDamage: 4.0
-  enforceMaceEnchantLimits: true
-  windBurstMax: 1
-  densityMax: 3
-  breachMax: 3
-  enforceStackLimits: true
-  enderPearlStack: 16
-  windChargeStack: 64
-  breezeRodStack: 32
-  blockStrengthPotions: true
-  sanitizeOnJoin: true
-  sanitizeIntervalTicks: 40    # how often online players' inventories are checked (0 = only on join/pickup)
-
-crafting:
-  enforceOnePerWorld: true
-  blockCrafterBlock: true
+seek:
+  withersPerSide: 2         # Withers on EACH side of you (left and right), in a row
+  sideSpacing: 4.0          # blocks between neighbouring Withers (and from you to the first one)
+  witherAbove: true         # one more Wither above you
+  aboveHeight: 6.0          # how many blocks above you
+  # Vanilla Wither spawn phase: 220 ticks (11 s) of the blue/invulnerable growing animation,
+  # ending with the vanilla explosion and the spawn sound. 0 = they appear fully active at once.
+  spawnAnimationTicks: 220

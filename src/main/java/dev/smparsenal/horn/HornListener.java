@@ -2,9 +2,7 @@ package dev.smparsenal.horn;
 
 import dev.smparsenal.SmpArsenal;
 import dev.smparsenal.core.HornType;
-import dev.smparsenal.core.TimeFmt;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.format.NamedTextColor;
+import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -18,10 +16,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 
-/**
- * Activation on right-click with a tagged horn (either hand). Cooldowns are per player (not per item), so swapping,
- * dropping or re-picking the horn changes nothing.
- */
+/** Right-click with a horn (either hand) fires its ability. No cooldowns of any kind. */
 public final class HornListener implements Listener {
     private final SmpArsenal plugin;
 
@@ -38,10 +33,9 @@ public final class HornListener implements Listener {
         ItemStack item = e.getItem();
         Optional<HornType> found = plugin.items().identify(item);
         if (found.isEmpty()) return;
-        HornType type = found.get();
         Player p = e.getPlayer();
 
-        // Vanilla uses the main hand first; the off-hand event is ignored when the main hand also holds a goat horn.
+        // Vanilla uses the main hand first; ignore the off-hand event when the main hand also holds a goat horn.
         if (e.getHand() == EquipmentSlot.OFF_HAND
                 && p.getInventory().getItemInMainHand().getType() == Material.GOAT_HORN) return;
 
@@ -49,19 +43,11 @@ public final class HornListener implements Listener {
         if (a == Action.RIGHT_CLICK_BLOCK && !p.isSneaking() && e.getClickedBlock() != null
                 && e.useInteractedBlock() != Event.Result.DENY && e.getClickedBlock().getType().isInteractable()) return;
 
-        // Vanilla's own goat-horn cooldown: vanilla will refuse to blow, so do not fire the ability either.
-        if (p.hasCooldown(item)) return;
+        plugin.abilities().activate(found.get(), p);
 
-        long rem = plugin.remaining(p.getUniqueId(), type.id);
-        if (rem > 0) {
-            p.sendActionBar(Component.text(type.displayName + " is recharging: " + TimeFmt.ticks(rem), NamedTextColor.RED));
-            e.setUseItemInHand(Event.Result.DENY);
-            return;
-        }
-        if (!plugin.abilities().activate(type, p)) {
-            e.setUseItemInHand(Event.Result.DENY);     // refused (e.g. no target block) -> cooldown NOT consumed
-            return;
-        }
-        plugin.startCooldown(p.getUniqueId(), type.id);   // let vanilla play the horn
+        // Remove vanilla's 7-second goat-horn cooldown too, so the horn can be used again immediately.
+        Bukkit.getScheduler().runTask(plugin, () -> {
+            if (p.isOnline()) p.setCooldown(item, 0);
+        });
     }
 }

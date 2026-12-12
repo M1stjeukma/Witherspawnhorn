@@ -2,11 +2,11 @@ name: SmpArsenal
 version: '${project.version}'
 main: dev.smparsenal.SmpArsenal
 api-version: '1.21.11'
-description: Four unique goat horns plus SMP balance rules (Paper port of the SMP Arsenal Fabric mod).
+description: Three goat horns (Nuke, Seek, Call). No cooldowns, no limits.
 commands:
   arsenal:
     description: SMP Arsenal admin commands
-    usage: /<command> <give|cooldown|crafting|config|reload>
+    usage: /<command> <give|config|reload>
     permission: smparsenal.admin
 permissions:
   smparsenal.admin:

@@ -5,17 +5,14 @@ import dev.smparsenal.core.HornType;
 import dev.smparsenal.core.NukeGeometry;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
-import org.bukkit.FluidCollisionMode;
 import org.bukkit.Location;
 import org.bukkit.Sound;
 import org.bukkit.SoundCategory;
 import org.bukkit.World;
-import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wither;
-import org.bukkit.util.RayTraceResult;
 
-/** The four abilities. Each returns false when it refused to start (then no cooldown is consumed). */
+/** The three abilities. Each returns false when it refused to start. */
 public final class Abilities {
     private final SmpArsenal plugin;
 
@@ -27,7 +24,6 @@ public final class Abilities {
         return switch (type) {
             case NUKE -> nuke(p);
             case SEEK -> seek(p);
-            case YEARN -> yearn(p);
             case CALL -> call(p);
         };
     }
@@ -61,45 +57,38 @@ public final class Abilities {
 
     // ------------------------------------------------------------------ Seek
     private boolean seek(Player p) {
-        if (!plugin.cfg().witherEnabled) {
-            fail(p, "Wither summoning is disabled by the server.");
-            return false;
-        }
+        var c = plugin.cfg();
         World world = p.getWorld();
         Location loc = p.getLocation();
         double yaw = Math.toRadians(loc.getYaw());
-        for (int i = 0; i < 3; i++) {                      // exactly 3, 120 degrees apart, first one straight ahead
-            double a = yaw + i * (2 * Math.PI / 3);
-            Location at = new Location(world, loc.getX() - Math.sin(a) * 10, loc.getY(), loc.getZ() + Math.cos(a) * 10);
-            world.spawn(at, Wither.class);
+        // "right" of the facing direction (yaw 0 faces +Z, so right is -X)
+        double rx = -Math.cos(yaw), rz = -Math.sin(yaw);
+
+        int count = 0;
+        for (int side = -1; side <= 1; side += 2) {
+            for (int i = 1; i <= c.seekPerSide; i++) {
+                double off = side * i * c.seekSideSpacing;
+                spawnWither(world, loc.getX() + rx * off, loc.getY(), loc.getZ() + rz * off, c.seekSpawnTicks);
+                count++;
+            }
         }
-        feedback(p, Sound.ENTITY_WITHER_SPAWN, "Seek: three Withers rise around you", NamedTextColor.DARK_GRAY);
+        if (c.seekAbove) {
+            spawnWither(world, loc.getX(), loc.getY() + c.seekAboveHeight, loc.getZ(), c.seekSpawnTicks);
+            count++;
+        }
+        if (count == 0) {
+            fail(p, "Seek is configured to spawn no Withers.");
+            return false;
+        }
+        // No sound here on purpose: the vanilla spawn sound plays by itself when each Wither finishes its spawn phase.
+        p.sendActionBar(Component.text("Seek: " + count + " Withers are awakening", NamedTextColor.DARK_GRAY));
         return true;
     }
 
-    // ------------------------------------------------------------------ Yearn
-    private boolean yearn(Player p) {
-        var b = plugin.cfg();
-        if (!b.dragonEnabled) {
-            fail(p, "Ender Dragon summoning is disabled by the server.");
-            return false;
-        }
-        if (plugin.dragons().count() >= b.maxActiveDragons) {
-            fail(p, "Too many Ender Dragons are already active.");
-            return false;
-        }
-        RayTraceResult hit = p.rayTraceBlocks(b.yearnMaxTargetDistance, FluidCollisionMode.NEVER);
-        Block block = hit == null ? null : hit.getHitBlock();
-        if (block == null) {
-            fail(p, "Yearn needs a block in sight (within " + (int) b.yearnMaxTargetDistance + " blocks).");
-            return false;
-        }
-        Location at = new Location(p.getWorld(), block.getX() + 0.5, block.getY(), block.getZ() + 0.5);
-        plugin.dragons().spawn(at);
-        feedback(p, Sound.ENTITY_ENDER_DRAGON_GROWL,
-                "Yearn: the dragon answers at " + block.getX() + " " + block.getY() + " " + block.getZ(),
-                NamedTextColor.DARK_PURPLE);
-        return true;
+    private void spawnWither(World world, double x, double y, double z, int spawnTicks) {
+        world.spawn(new Location(world, x, y, z), Wither.class, w -> {
+            if (spawnTicks > 0) w.setInvulnerableTicks(spawnTicks);   // vanilla spawn phase: animation, then explosion + sound
+        });
     }
 
     // ------------------------------------------------------------------ Call

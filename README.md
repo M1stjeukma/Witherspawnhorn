@@ -1,6 +1,6 @@
 # SMP Arsenal for Paper 1.21.11 (horns only)
 
-Two goat horns. No cooldowns, no crafting limits, no other rules. Server-side only.
+Two goat horns with the normal vanilla goat-horn cooldown (7 s). No crafting limits, no other rules. Server-side only.
 Horns look like a normal Goat Horn (no custom name) with an invisible Mending glint; the instrument line is shown.
 
 | Horn | Ability |

@@ -2,7 +2,7 @@ name: SmpArsenal
 version: '${project.version}'
 main: dev.smparsenal.SmpArsenal
 api-version: '1.21.11'
-description: Two goat horns (Nuke, Seek). No cooldowns, no limits.
+description: Two goat horns (Nuke, Seek). Vanilla goat-horn cooldown only.
 commands:
   arsenal:
     description: SMP Arsenal admin commands

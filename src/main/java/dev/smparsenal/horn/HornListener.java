@@ -2,7 +2,6 @@ package dev.smparsenal.horn;
 
 import dev.smparsenal.SmpArsenal;
 import dev.smparsenal.core.HornType;
-import org.bukkit.Bukkit;
 import org.bukkit.Material;
 import org.bukkit.entity.Player;
 import org.bukkit.event.Event;
@@ -16,7 +15,7 @@ import org.bukkit.inventory.ItemStack;
 
 import java.util.Optional;
 
-/** Right-click with a horn (either hand) fires its ability. No cooldowns of any kind. */
+/** Right-click with a horn (either hand) fires its ability. Only the normal vanilla goat-horn cooldown applies. */
 public final class HornListener implements Listener {
     private final SmpArsenal plugin;
 
@@ -43,11 +42,10 @@ public final class HornListener implements Listener {
         if (a == Action.RIGHT_CLICK_BLOCK && !p.isSneaking() && e.getClickedBlock() != null
                 && e.useInteractedBlock() != Event.Result.DENY && e.getClickedBlock().getType().isInteractable()) return;
 
-        plugin.abilities().activate(found.get(), p);
+        // Normal vanilla goat-horn cooldown (7 s, shared by all goat horns): while it runs the horn does not play,
+        // so the ability must not fire either. Vanilla applies the cooldown itself right after the horn is played.
+        if (p.hasCooldown(item)) return;
 
-        // Remove vanilla's 7-second goat-horn cooldown too, so the horn can be used again immediately.
-        Bukkit.getScheduler().runTask(plugin, () -> {
-            if (p.isOnline()) p.setCooldown(item, 0);
-        });
+        plugin.abilities().activate(found.get(), p);
     }
 }

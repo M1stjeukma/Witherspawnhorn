@@ -1,5 +1,5 @@
 # SMP Arsenal (Paper). Edit, then /arsenal reload.
-# No cooldowns, no crafting limits, no other rules: only the two horns.
+# Only the normal vanilla goat-horn cooldown (7 s) applies. No crafting limits, no other rules.
 
 nuke:
   innerSafetyRadius: 10.0

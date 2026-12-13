@@ -21,9 +21,9 @@ public final class ArsenalConfig {
         a.nukeBaseRings = (int) clamp(c.getInt("nuke.baseRings", 18), 2, 200);
         a.nukeExtraRings = (int) clamp(c.getInt("nuke.extraRings", 10), 0, 200);
         a.nukeTntPerBlock = clamp(c.getDouble("nuke.tntPerBlockOfRadius", 4.0), 0.5, 16);
-        a.nukeStartHeight = (int) clamp(c.getInt("nuke.startHeightAboveActivation", 20), 0, 400);
+        a.nukeStartHeight = (int) clamp(c.getInt("nuke.startHeightAboveActivation", 14), 0, 400);
         a.nukeVerticalSpacing = (int) clamp(c.getInt("nuke.verticalSpacing", 7), 1, 64);
-        a.nukeMaxDepthBelow = (int) clamp(c.getInt("nuke.maxDepthBelowPlayer", 10), 0, 2000);
+        a.nukeMaxDepthBelow = (int) clamp(c.getInt("nuke.maxDepthBelowPlayer", 14), 0, 2000);
         a.nukeMaxTntPerTick = (int) clamp(c.getInt("nuke.maxTntPerTick", 600), 1, 20000);
 
 

@@ -7,11 +7,12 @@ nuke:
   baseRings: 18
   extraRings: 10
   tntPerBlockOfRadius: 4.0
-  startHeightAboveActivation: 20
+  startHeightAboveActivation: 14
   verticalSpacing: 7
-  # Layers stop this many blocks below the player (first version went to the world floor, 400 = that).
-  # startHeightAboveActivation is how far ABOVE you the first layer starts.
-  maxDepthBelowPlayer: 10
+  # Destruction band: layers run from startHeightAboveActivation above you down to maxDepthBelowPlayer below you.
+  # TNT blasts reach ~5 blocks past a layer, so 14 above / 14 below destroys about 20 above to 20 below you.
+  # 5 layers (+14, +7, 0, -7, -14). (First version went to the world floor: set depth 400 for that.)
+  maxDepthBelowPlayer: 14
   # TNT spawned per server tick (spreads the load; extra TNT waits in a queue, nothing is dropped).
   maxTntPerTick: 600
 

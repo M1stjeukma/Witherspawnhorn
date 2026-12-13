@@ -5,7 +5,7 @@ Horns look like a normal Goat Horn (no custom name) with an invisible Mending gl
 
 | Horn | Ability |
 |---|---|
-| Nuke Horn | Layered TNT formation, starts 20 blocks above you and goes only 10 blocks below you (`nuke.maxDepthBelowPlayer`) |
+| Nuke Horn | Layered TNT formation, 5 layers from 14 blocks above to 14 below you; with blast reach it destroys about 20 above to 20 below (`nuke.startHeightAboveActivation`, `nuke.maxDepthBelowPlayer`) |
 | Seek | 3 Withers (1 each side, 1 above) in the full spawn phase |
 
 Recipes: Nuke `NHN/TPT/NHN`, Seek `WNW/NGN/WNW`

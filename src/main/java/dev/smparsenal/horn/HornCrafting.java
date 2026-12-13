@@ -19,7 +19,7 @@ import java.util.EnumMap;
 import java.util.Map;
 import java.util.Optional;
 
-/** Three shaped recipes. Unlimited crafting. The Nuke recipe's centre must be a genuine vanilla Ponder horn. */
+/** Two shaped recipes. Unlimited crafting. The Nuke recipe's centre must be a genuine vanilla Ponder horn. */
 public final class HornCrafting implements Listener {
     private final SmpArsenal plugin;
     private final Map<HornType, NamespacedKey> keys = new EnumMap<>(HornType.class);
@@ -35,8 +35,6 @@ public final class HornCrafting implements Listener {
                 'N', Material.NETHER_STAR, 'H', Material.HEAVY_CORE, 'T', Material.TNT, 'P', Material.GOAT_HORN});
         add(HornType.SEEK, new String[]{"WNW", "NGN", "WNW"}, new Object[]{
                 'W', Material.WITHER_SKELETON_SKULL, 'N', Material.NETHER_STAR, 'G', Material.GOAT_HORN});
-        add(HornType.CALL, new String[]{"THT", "AGA", "THT"}, new Object[]{
-                'T', Material.TNT, 'H', Material.HEAVY_CORE, 'A', Material.ENCHANTED_GOLDEN_APPLE, 'G', Material.GOAT_HORN});
     }
 
     private void add(HornType type, String[] shape, Object[] ingredients) {

@@ -1,17 +1,16 @@
 # SMP Arsenal for Paper 1.21.11 (horns only)
 
-Three goat horns. No cooldowns, no crafting limits, no other rules. Server-side only.
+Two goat horns. No cooldowns, no crafting limits, no other rules. Server-side only.
+Horns look like a normal Goat Horn (no custom name) with an invisible Mending glint; the instrument line is shown.
 
 | Horn | Ability |
 |---|---|
-| Nuke Horn | Layered TNT formation. Stops `nuke.maxDepthBelowPlayer` (default 60) blocks below you |
-| Seek | 3 Withers: 1 on each side of you and 1 above, each in its full spawn phase (animation, explosion, sound) |
-| Call | 25 orbital TNT columns |
+| Nuke Horn | Layered TNT formation, starts 20 blocks above you and goes only 10 blocks below you (`nuke.maxDepthBelowPlayer`) |
+| Seek | 3 Withers (1 each side, 1 above) in the full spawn phase |
 
-Recipes: Nuke `NHN/TPT/NHN`, Seek `WNW/NGN/WNW`, Call `THT/AGA/THT`
-(N nether star, H heavy core, T TNT, P Ponder horn, W wither skull, G goat horn, A enchanted golden apple).
-Craft as many as you like. The vanilla 7 s goat-horn cooldown is removed too.
+Recipes: Nuke `NHN/TPT/NHN`, Seek `WNW/NGN/WNW`
+(N nether star, H heavy core, T TNT, P Ponder horn, W wither skull, G goat horn).
 
-Commands (op): `/arsenal give <player> <nuke|seek|call|all>`, `/arsenal config`, `/arsenal reload`.
+Commands (op): `/arsenal give <player> <nuke|seek|all>`, `/arsenal config`, `/arsenal reload`.
 
 Build: push to GitHub (`.github/workflows/main.yml`) and download the **SmpArsenal** artifact, or `mvn package`.

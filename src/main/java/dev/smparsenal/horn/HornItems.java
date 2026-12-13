@@ -30,9 +30,10 @@ public final class HornItems {
     public ItemStack create(HornType type) {
         ItemStack item = new ItemStack(Material.GOAT_HORN);
         ItemMeta meta = item.getItemMeta();
-        // Looks like a plain "Goat Horn": no custom name, no lore, no extra tooltip lines. Only the Mending glint stays.
+        // Plain "Goat Horn": no custom name, no lore. The instrument line stays visible; the Mending line is hidden
+        // but the enchantment glint remains.
         meta.addEnchant(Enchantment.MENDING, 1, true);
-        meta.addItemFlags(ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
+        meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
         if (meta instanceof MusicInstrumentMeta mim) {
             MusicInstrument inst = Registry.INSTRUMENT.get(NamespacedKey.minecraft(type.instrument));
             if (inst != null) mim.setInstrument(inst);

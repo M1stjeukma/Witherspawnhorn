@@ -10,7 +10,7 @@ import dev.smparsenal.horn.HornListener;
 import org.bukkit.plugin.java.JavaPlugin;
 import org.bukkit.scheduler.BukkitRunnable;
 
-/** SMP Arsenal for Paper 1.21.11: Nuke, Seek and Call horns. Server-side only. */
+/** SMP Arsenal for Paper 1.21.11: Nuke and Seek horns. Server-side only. */
 public final class SmpArsenal extends JavaPlugin {
 
     private ArsenalConfig cfg;

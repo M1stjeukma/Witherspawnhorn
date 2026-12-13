@@ -10,7 +10,7 @@ import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.entity.Wither;
 
-/** The three abilities. Each returns false when it refused to start. */
+/** The two abilities. Each returns false when it refused to start. */
 public final class Abilities {
     private final SmpArsenal plugin;
 
@@ -22,7 +22,6 @@ public final class Abilities {
         return switch (type) {
             case NUKE -> nuke(p);
             case SEEK -> seek(p);
-            case CALL -> call(p);
         };
     }
 
@@ -78,15 +77,6 @@ public final class Abilities {
         world.spawn(new Location(world, x, y, z), Wither.class, w -> {
             if (spawnTicks > 0) w.setInvulnerableTicks(spawnTicks);   // vanilla spawn phase: animation, then explosion + sound
         });
-    }
-
-    // ------------------------------------------------------------------ Call
-    private boolean call(Player p) {
-        World world = p.getWorld();
-        Location loc = p.getLocation();
-        plugin.scheduler().add(new OrbitalTask(plugin, world, p.getUniqueId(), loc.getX(), loc.getZ(), world.getGameTime()));
-        playSound(p, Sound.BLOCK_BEACON_ACTIVATE);
-        return true;
     }
 
     // ------------------------------------------------------------------ helpers

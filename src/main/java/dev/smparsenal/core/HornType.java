@@ -3,11 +3,10 @@ package dev.smparsenal.core;
 import java.util.Locale;
 import java.util.Optional;
 
-/** The three horns. Minecraft-free on purpose. */
+/** The two horns. Minecraft-free on purpose. */
 public enum HornType {
     NUKE("nuke", "Nuke Horn", "red", "Layered TNT bombardment", "ponder_goat_horn"),
-    SEEK("seek", "Seek", "dark_gray", "Wither Horn", "seek_goat_horn"),
-    CALL("call", "Call", "gold", "Orbital Cannons Horn", "call_goat_horn");
+    SEEK("seek", "Seek", "dark_gray", "Wither Horn", "seek_goat_horn");
 
     public final String id;
     public final String displayName;

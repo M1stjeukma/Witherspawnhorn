@@ -17,11 +17,11 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * /arsenal give <player> <nuke|seek|call|all>
+ * /arsenal give <player> <nuke|seek|all>
  * /arsenal config  |  /arsenal reload
  */
 public final class ArsenalCommand implements CommandExecutor, TabCompleter {
-    private static final List<String> HORNS = List.of("nuke", "seek", "call");
+    private static final List<String> HORNS = List.of("nuke", "seek");
 
     private final SmpArsenal plugin;
 
@@ -59,14 +59,14 @@ public final class ArsenalCommand implements CommandExecutor, TabCompleter {
     }
 
     private void give(CommandSender sender, String[] a) {
-        if (a.length < 3) { err(sender, "Usage: /arsenal give <player> <nuke|seek|call|all>"); return; }
+        if (a.length < 3) { err(sender, "Usage: /arsenal give <player> <nuke|seek|all>"); return; }
         Player p = Bukkit.getPlayerExact(a[1]);
         if (p == null) { err(sender, "Player not found."); return; }
         String which = a[2].toLowerCase(Locale.ROOT);
         List<HornType> list = new ArrayList<>();
         if (which.equals("all")) list.addAll(List.of(HornType.values()));
         else HornType.byId(which).ifPresent(list::add);
-        if (list.isEmpty()) { err(sender, "Unknown horn '" + which + "'. Use nuke, seek, call or all."); return; }
+        if (list.isEmpty()) { err(sender, "Unknown horn '" + which + "'. Use nuke, seek or all."); return; }
         for (HornType t : list) {      
             for (ItemStack left : p.getInventory().addItem(plugin.items().create(t)).values()) {
                 p.getWorld().dropItemNaturally(p.getLocation(), left);
